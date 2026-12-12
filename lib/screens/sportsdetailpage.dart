@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import '../constants/app_styles.dart';
 import 'success_screen.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class SportsDetailPage extends StatefulWidget {
   final Map<String, String> data;
@@ -11,56 +14,69 @@ class SportsDetailPage extends StatefulWidget {
 }
 
 class _SportsDetailPageState extends State<SportsDetailPage> {
-  // 💰 Amount
+  // ================= PRICE =================
   String get amount {
-    if (widget.data["sport"] == "Cricket") {
-      return "₹1500";
+    switch (widget.data["sport"]) {
+      case "Cricket":
+        return "₹1500";
+      case "Pickleball":
+        return "₹800";
+      case "Carrom":
+        return "₹500";
+      case "Badminton":
+        return "₹1000";
+      default:
+        return "₹500";
     }
-    return "₹500";
   }
 
-  // 📄 About Sport
+  // ================= ABOUT SPORT =================
   String get aboutSport {
-    String sport = widget.data["sport"]!;
+    switch (widget.data["sport"]) {
+      case "Cricket":
+        return "Cricket is one of the world's most popular team sports played with bat and ball. Experience thrilling tournaments and competitive matches.";
 
-    if (sport == "Cricket") {
-      return "Cricket is one of the most popular team sports played with bat and ball.";
+      case "Pickleball":
+        return "Pickleball is a fast-growing paddle sport combining tennis, badminton, and table tennis with exciting gameplay.";
+
+      case "Carrom":
+        return "Carrom is a classic indoor board game requiring precision, strategy, and focus to pocket all coins before your opponent.";
+
+      case "Badminton":
+        return "Badminton is a fast-paced racket sport played with quick reflexes, agility, and powerful smashes.";
+
+      default:
+        return "Enjoy exciting sports tournaments and competitions.";
     }
-
-    if (sport == "Pickleball") {
-      return "Pickleball is a fast growing paddle sport.";
-    }
-
-    if (sport == "Carrom") {
-      return "Carrom is an indoor strategy game.";
-    }
-
-    if (sport == "Badminton") {
-      return "Badminton is a high-speed racket sport.";
-    }
-
-    return "Enjoy exciting sports tournaments.";
   }
+
+  final LinearGradient primaryGradient = const LinearGradient(
+    colors: [Color(0xFF7F00FF), Color(0xFFE100FF)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF081221),
+      backgroundColor: const Color(0xFFF8F5FF),
 
       body: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 120),
+            padding: const EdgeInsets.only(bottom: 130),
 
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+
               children: [
-                // 🖼 IMAGE HEADER
+                // ================= HERO =================
                 Stack(
                   children: [
                     Container(
-                      height: 320,
+                      height: 390,
                       width: double.infinity,
+
                       decoration: BoxDecoration(
                         image: DecorationImage(
                           image: NetworkImage(widget.data["img"]!),
@@ -70,59 +86,97 @@ class _SportsDetailPageState extends State<SportsDetailPage> {
                     ),
 
                     Container(
-                      height: 320,
+                      height: 390,
+
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.transparent,
-                            Colors.black.withOpacity(0.9),
-                          ],
+
+                          colors: [Colors.black.withOpacity(0.10), Colors.black.withOpacity(0.85)],
                         ),
                       ),
                     ),
 
-                    // BACK BUTTON
+                    // ================= TOP BAR =================
                     Positioned(
-                      top: 50,
-                      left: 15,
-                      child: CircleAvatar(
-                        backgroundColor: Colors.black45,
-                        child: IconButton(
-                          onPressed: () => Navigator.pop(context),
-                          icon: const Icon(
-                            Icons.arrow_back,
-                            color: Colors.white,
+                      top: 55,
+                      left: 18,
+                      right: 18,
+
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+                        children: [
+                          _glassButton(
+                            icon: FontAwesomeIcons.arrowLeft,
+                            onTap: () => Navigator.pop(context),
                           ),
-                        ),
+
+                          _glassButton(icon: FontAwesomeIcons.heart, onTap: () {}),
+                        ],
                       ),
                     ),
 
-                    // TITLE
+                    // ================= HERO CONTENT =================
                     Positioned(
-                      bottom: 30,
                       left: 20,
                       right: 20,
+                      bottom: 30,
+
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
+
                         children: [
-                          Text(
-                            widget.data["sport"]!,
-                            style: const TextStyle(
-                              color: Colors.blueAccent,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+
+                            decoration: BoxDecoration(
+                              gradient: primaryGradient,
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+
+                            child: Text(
+                              widget.data["sport"]!,
+                              style: GoogleFonts.poppins(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                              ),
                             ),
                           ),
-                          const SizedBox(height: 8),
+
+                          const SizedBox(height: 18),
+
                           Text(
                             widget.data["title"]!,
-                            style: const TextStyle(
+                            style: GoogleFonts.poppins(
                               color: Colors.white,
-                              fontSize: 30,
+                              fontSize: 34,
                               fontWeight: FontWeight.bold,
+                              height: 1.2,
                             ),
+                          ),
+
+                          const SizedBox(height: 14),
+
+                          Row(
+                            children: [
+                              const FaIcon(
+                                FontAwesomeIcons.locationDot,
+                                color: Colors.white70,
+                                size: 15,
+                              ),
+
+                              const SizedBox(width: 8),
+
+                              Expanded(
+                                child: Text(
+                                  widget.data["venue"]!,
+                                  style: GoogleFonts.poppins(color: Colors.white70, fontSize: 14),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -130,81 +184,90 @@ class _SportsDetailPageState extends State<SportsDetailPage> {
                   ],
                 ),
 
-                const SizedBox(height: 25),
+                const SizedBox(height: 24),
 
-                // ABOUT TOURNAMENT
+                // ================= ABOUT TOURNAMENT =================
                 _sectionTitle("About Tournament"),
+
                 _modernCard(
                   child: Text(
                     widget.data["desc"]!,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 15,
-                      height: 1.7,
-                    ),
+                    style: GoogleFonts.poppins(fontSize: 15, height: 1.8, color: Colors.black87),
                   ),
                 ),
 
-                // ABOUT SPORT
+                // ================= ABOUT SPORT =================
                 _sectionTitle("About ${widget.data["sport"]}"),
+
                 _modernCard(
                   child: Text(
                     aboutSport,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 15,
-                      height: 1.7,
-                    ),
+                    style: GoogleFonts.poppins(fontSize: 15, height: 1.8, color: Colors.black87),
                   ),
                 ),
 
-                // EVENT DETAILS
+                // ================= EVENT DETAILS =================
                 _sectionTitle("Event Details"),
+
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
+
                   child: Column(
                     children: [
-                      _detailCard(
-                        Icons.calendar_month,
-                        "Date",
-                        widget.data["date"]!,
-                      ),
-                      const SizedBox(height: 12),
-                      _detailCard(
-                        Icons.access_time,
-                        "Time",
-                        widget.data["time"]!,
-                      ),
-                      const SizedBox(height: 12),
-                      _detailCard(
-                        Icons.location_on,
-                        "Venue",
-                        widget.data["venue"]!,
-                      ),
-                      const SizedBox(height: 12),
-                      _detailCard(Icons.currency_rupee, "Amount", amount),
+                      _detailTile(FontAwesomeIcons.calendarDays, "Date", widget.data["date"]!),
+
+                      const SizedBox(height: 14),
+
+                      _detailTile(FontAwesomeIcons.clock, "Time", widget.data["time"]!),
+
+                      const SizedBox(height: 14),
+
+                      _detailTile(FontAwesomeIcons.locationDot, "Venue", widget.data["venue"]!),
+
+                      const SizedBox(height: 14),
+
+                      _detailTile(FontAwesomeIcons.indianRupeeSign, "Entry Fee", amount),
                     ],
                   ),
                 ),
 
-                const SizedBox(height: 100),
+                const SizedBox(height: 120),
               ],
             ),
           ),
 
-          // 🔥 REGISTER BUTTON
+          // ================= REGISTER BUTTON =================
           Positioned(
             left: 20,
             right: 20,
             bottom: 20,
-            child: SizedBox(
+
+            child: Container(
               height: 60,
+
+              decoration: BoxDecoration(
+                gradient: primaryGradient,
+                borderRadius: BorderRadius.circular(22),
+
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.purple.withOpacity(0.35),
+                    blurRadius: 18,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+
               child: ElevatedButton(
                 onPressed: () async {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      backgroundColor: Colors.blueAccent,
-                      content: Text("Processing Registration..."),
+                    SnackBar(
+                      backgroundColor: const Color(0xFF7F00FF),
+
+                      content: Text(
+                        "Processing Registration...",
+                        style: AppStyles.bodyMedium.copyWith(color: Colors.white),
+                      ),
                     ),
                   );
 
@@ -221,25 +284,25 @@ class _SportsDetailPageState extends State<SportsDetailPage> {
                         venue: widget.data["venue"]!,
                         date: widget.data["date"]!,
                         time: widget.data["time"]!,
+                        img: widget.data["img"]!,
                       ),
                     ),
                   );
                 },
 
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  elevation: 10,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                  ),
+                  backgroundColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
                 ),
 
                 child: Text(
                   "Register Now • $amount",
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                  style: GoogleFonts.poppins(
                     color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
                   ),
                 ),
               ),
@@ -250,66 +313,126 @@ class _SportsDetailPageState extends State<SportsDetailPage> {
     );
   }
 
-  // TITLE
+  // ================= GLASS BUTTON =================
+  Widget _glassButton({required IconData icon, required VoidCallback onTap}) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.18),
+        borderRadius: BorderRadius.circular(18),
+
+        border: Border.all(color: Colors.white.withOpacity(0.25)),
+      ),
+
+      child: IconButton(
+        onPressed: onTap,
+
+        icon: FaIcon(icon, color: Colors.white, size: 18),
+      ),
+    );
+  }
+
+  // ================= SECTION TITLE =================
   Widget _sectionTitle(String title) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+
       child: Text(
         title,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 22,
+        style: GoogleFonts.poppins(
+          fontSize: 24,
           fontWeight: FontWeight.bold,
+          color: Colors.black87,
         ),
       ),
     );
   }
 
-  // CARD
+  // ================= MODERN CARD =================
   Widget _modernCard({required Widget child}) {
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(18),
+
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+
+      padding: const EdgeInsets.all(22),
+
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(30),
+
+        border: Border.all(color: const Color(0xFFEAD7FF), width: 1.2),
+
+        boxShadow: [
+          BoxShadow(
+            color: Colors.purple.withOpacity(0.06),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
+
       child: child,
     );
   }
 
-  // DETAIL CARD
-  Widget _detailCard(IconData icon, String title, String value) {
+  // ================= DETAIL TILE =================
+  Widget _detailTile(IconData icon, String title, String value) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(18),
+
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(18),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+
+        border: Border.all(color: const Color(0xFFEAD7FF)),
+
+        boxShadow: [
+          BoxShadow(
+            color: Colors.purple.withOpacity(0.05),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
+
       child: Row(
         children: [
-          CircleAvatar(
-            backgroundColor: Colors.blue.withOpacity(0.2),
-            child: Icon(icon, color: Colors.blueAccent),
+          Container(
+            padding: const EdgeInsets.all(15),
+
+            decoration: BoxDecoration(
+              gradient: primaryGradient,
+              borderRadius: BorderRadius.circular(18),
+            ),
+
+            child: FaIcon(icon, color: Colors.white, size: 18),
           ),
-          const SizedBox(width: 15),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: const TextStyle(color: Colors.white54)),
-              const SizedBox(height: 5),
-              Text(
-                value,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+
+          const SizedBox(width: 16),
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+
+              children: [
+                Text(title, style: GoogleFonts.poppins(color: Colors.black54, fontSize: 13)),
+
+                const SizedBox(height: 6),
+
+                Text(
+                  value,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+
+                  style: GoogleFonts.poppins(
+                    color: Colors.black87,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

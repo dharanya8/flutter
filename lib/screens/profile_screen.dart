@@ -1,13 +1,7 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../screens/login_screen.dart';
-import '../widgets/modern_button.dart';
-import '../widgets/glass_container.dart';
-import '../widgets/custom_textfield.dart';
-import '../constants/app_colors.dart';
-import '../constants/app_spacing.dart';
-import '../constants/app_styles.dart';
+import 'login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   final String name;
@@ -20,128 +14,154 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  bool _isEditing = false;
+  bool isEdit = false;
 
-  late TextEditingController _nameController;
-  late TextEditingController _phoneController;
+  late TextEditingController nameController;
+  late TextEditingController phoneController;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.name);
-    _phoneController = TextEditingController(text: widget.phone);
+
+    nameController = TextEditingController(text: widget.name);
+    phoneController = TextEditingController(text: widget.phone);
   }
 
-  void _showSnackbar(String message, {bool isError = false}) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          message,
-          style: GoogleFonts.poppins(
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
-          ),
-        ),
-        backgroundColor: isError ? AppColors.error : AppColors.success,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        margin: const EdgeInsets.all(AppSpacing.lg),
-      ),
-    );
+  @override
+  void dispose() {
+    nameController.dispose();
+    phoneController.dispose();
+    super.dispose();
   }
 
-  void _logout() {
+  // ================= LOGOUT DIALOG =================
+
+  void logoutDialog() {
     showDialog(
       context: context,
-      barrierDismissible: false,
-      barrierColor: Colors.black.withOpacity(0.85),
-      builder: (BuildContext dialogContext) {
-        return BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Center(
-            child: Container(
-              margin: const EdgeInsets.all(AppSpacing.xl),
-              child: GlassContainer(
-                padding: const EdgeInsets.all(AppSpacing.xl),
-                margin: EdgeInsets.zero,
-                borderRadius: 24,
-                blurValue: 16,
-                borderColor: AppColors.error.withOpacity(0.3),
-                borderWidth: 1.5,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
+      builder: (_) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+
+          child: Container(
+            padding: const EdgeInsets.all(24),
+
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xFF1B1B2F), Color(0xFF252547)]),
+
+              borderRadius: BorderRadius.circular(32),
+            ),
+
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+
+              children: [
+                Container(
+                  height: 90,
+                  width: 90,
+
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(colors: [Color(0xFF7F00FF), Color(0xFFE100FF)]),
+
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+
+                  child: const Icon(
+                    FontAwesomeIcons.rightFromBracket,
+                    color: Colors.white,
+                    size: 34,
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+
+                Text(
+                  "Logout Account",
+                  style: GoogleFonts.poppins(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                Text(
+                  "Are you sure want to logout from ToTo Sports?",
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.poppins(color: Colors.white70, height: 1.6),
+                ),
+
+                const SizedBox(height: 28),
+
+                Row(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      decoration: BoxDecoration(
-                        color: AppColors.error.withOpacity(0.15),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: AppColors.error.withOpacity(0.3),
-                          width: 1.5,
+                    Expanded(
+                      child: Container(
+                        height: 52,
+
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.08),
+                          borderRadius: BorderRadius.circular(18),
                         ),
-                      ),
-                      child: const Icon(
-                        Icons.power_settings_new_rounded,
-                        color: AppColors.error,
-                        size: 38,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    Text(
-                      'TERMINATE SESSION',
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1.0,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      'Are you sure you want to log out of your ToTo Sports account?',
-                      style: GoogleFonts.poppins(
-                        color: AppColors.textSecondary,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: ModernButton(
-                            text: 'CANCEL',
-                            onPressed: () => Navigator.pop(dialogContext),
-                            isOutlined: true,
+
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+
+                          child: Text(
+                            "Cancel",
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: ModernButton(
-                            text: 'LOGOUT',
-                            onPressed: () {
-                              Navigator.pop(dialogContext); // Close dialog
-                              Navigator.pushAndRemoveUntil(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const LoginScreen(),
-                                ),
-                                (route) => false,
-                              );
-                            },
-                            gradientColors: [
-                              AppColors.error,
-                              AppColors.error.withOpacity(0.7),
-                            ],
+                      ),
+                    ),
+
+                    const SizedBox(width: 14),
+
+                    Expanded(
+                      child: Container(
+                        height: 52,
+
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [Color(0xFF7F00FF), Color(0xFFE100FF)],
+                          ),
+
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(builder: (_) => const LoginScreen()),
+                              (route) => false,
+                            );
+                          },
+
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.transparent,
+                            shadowColor: Colors.transparent,
+                          ),
+
+                          child: Text(
+                            "Logout",
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ],
                 ),
-              ),
+              ],
             ),
           ),
         );
@@ -150,285 +170,402 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   @override
-  void dispose() {
-    _nameController.dispose();
-    _phoneController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Container(
-            margin: const EdgeInsets.only(left: 16, top: 10, bottom: 10),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: Colors.white.withOpacity(0.08),
-                width: 1.2,
-              ),
+      backgroundColor: const Color(0xFFF6F3FF),
+
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // ================= TOP SECTION =================
+            Stack(
+              children: [
+                Container(
+                  height: 340,
+                  width: double.infinity,
+
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+
+                      colors: [Color(0xFF7F00FF), Color(0xFFE100FF)],
+                    ),
+
+                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(45)),
+                  ),
+                ),
+
+                Positioned(
+                  top: 60,
+                  left: 20,
+                  right: 20,
+
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+                    children: [
+                      _topButton(FontAwesomeIcons.arrowLeft, () => Navigator.pop(context)),
+
+                      _topButton(isEdit ? FontAwesomeIcons.check : FontAwesomeIcons.pen, () {
+                        setState(() {
+                          isEdit = !isEdit;
+                        });
+                      }),
+                    ],
+                  ),
+                ),
+
+                Positioned(
+                  bottom: 35,
+                  left: 0,
+                  right: 0,
+
+                  child: Column(
+                    children: [
+                      Stack(
+                        children: [
+                          Container(
+                            height: 120,
+                            width: 120,
+
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(38),
+
+                              boxShadow: [
+                                BoxShadow(color: Colors.black.withOpacity(0.18), blurRadius: 25),
+                              ],
+                            ),
+
+                            child: const Icon(
+                              FontAwesomeIcons.userLarge,
+                              color: Color(0xFF7F00FF),
+                              size: 50,
+                            ),
+                          ),
+
+                          Positioned(
+                            bottom: 0,
+                            right: 0,
+
+                            child: Container(
+                              padding: const EdgeInsets.all(10),
+
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [Color(0xFF7F00FF), Color(0xFFE100FF)],
+                                ),
+
+                                borderRadius: BorderRadius.circular(16),
+
+                                border: Border.all(color: Colors.white, width: 3),
+                              ),
+
+                              child: const Icon(Icons.check, color: Colors.white, size: 18),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      Text(
+                        nameController.text,
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.18),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+
+                        child: Text(
+                          "ToTo Sports Player",
+                          style: GoogleFonts.poppins(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            child: const Icon(
-              Icons.arrow_back_ios_new,
-              color: Colors.white,
-              size: 16,
-            ),
-          ),
-        ),
-        title: Text(
-          'Athlete Profile',
-          style: GoogleFonts.poppins(
-            color: Colors.white,
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        actions: [
-          GestureDetector(
-            onTap: () {
-              if (_isEditing) {
-                if (_nameController.text.trim().isEmpty) {
-                  _showSnackbar('Name cannot be empty', isError: true);
-                  return;
-                }
-                if (_phoneController.text.trim().length != 10) {
-                  _showSnackbar(
-                    'Phone number must be 10 digits',
-                    isError: true,
-                  );
-                  return;
-                }
-                _showSnackbar('Profile details updated!');
-              }
-              setState(() => _isEditing = !_isEditing);
-            },
-            child: Container(
-              margin: const EdgeInsets.only(right: 16, top: 10, bottom: 10),
+
+            const SizedBox(height: 28),
+
+            // ================= MODERN GRID =================
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: _isEditing
-                    ? AppColors.success.withOpacity(0.12)
-                    : AppColors.primary.withOpacity(0.12),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: _isEditing
-                      ? AppColors.success.withOpacity(0.3)
-                      : AppColors.primary.withOpacity(0.3),
-                  width: 1.2,
-                ),
+
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _modernStatCard(
+                      value: "24",
+                      title: "Matches",
+                      icon: FontAwesomeIcons.trophy,
+                    ),
+                  ),
+
+                  const SizedBox(width: 14),
+
+                  Expanded(
+                    child: _modernStatCard(
+                      value: "12",
+                      title: "Wins",
+                      icon: FontAwesomeIcons.medal,
+                    ),
+                  ),
+                ],
               ),
-              child: Text(
-                _isEditing ? 'SAVE' : 'EDIT',
-                style: GoogleFonts.poppins(
-                  color: _isEditing ? AppColors.success : AppColors.primary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12,
-                  letterSpacing: 1.0,
+            ),
+
+            const SizedBox(height: 14),
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(22),
+
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+
+                    colors: [Color(0xFF7F00FF), Color(0xFFE100FF)],
+                  ),
+
+                  borderRadius: BorderRadius.circular(30),
+
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.purple.withOpacity(0.25),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(16),
+
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.15),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+
+                      child: const FaIcon(FontAwesomeIcons.star, color: Colors.white, size: 22),
+                    ),
+
+                    const SizedBox(width: 18),
+
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+
+                      children: [
+                        Text(
+                          "Player Rating",
+                          style: GoogleFonts.poppins(color: Colors.white70, fontSize: 14),
+                        ),
+
+                        SizedBox(height: 6),
+
+                        Text(
+                          "4.8 / 5.0",
+                          style: GoogleFonts.poppins(
+                            color: Colors.white,
+                            fontSize: 26,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
+
+            const SizedBox(height: 30),
+
+            // ================= PROFILE DETAILS =================
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+
+              child: Column(
+                children: [
+                  _profileCard(
+                    icon: FontAwesomeIcons.user,
+                    title: "Full Name",
+                    child: isEdit ? _field(nameController) : _text(nameController.text),
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  _profileCard(
+                    icon: FontAwesomeIcons.phone,
+                    title: "Phone Number",
+                    child: isEdit
+                        ? _field(phoneController, keyboard: TextInputType.phone)
+                        : _text(phoneController.text),
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  _profileCard(
+                    icon: FontAwesomeIcons.trophy,
+                    title: "Sports Level",
+                    child: _text("Professional Player"),
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  _profileCard(
+                    icon: FontAwesomeIcons.locationDot,
+                    title: "Location",
+                    child: _text("Tamil Nadu, India"),
+                  ),
+
+                  const SizedBox(height: 40),
+
+                  // ================= LOGOUT BUTTON =================
+                  Container(
+                    width: double.infinity,
+                    height: 60,
+
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF7F00FF), Color(0xFFE100FF)],
+                      ),
+
+                      borderRadius: BorderRadius.circular(22),
+
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.purple.withOpacity(0.35),
+                          blurRadius: 18,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+
+                    child: ElevatedButton(
+                      onPressed: logoutDialog,
+
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.transparent,
+                        shadowColor: Colors.transparent,
+                      ),
+
+                      child: Text(
+                        "Logout",
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 40),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ================= TOP BUTTON =================
+
+  Widget _topButton(IconData icon, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+
+      child: Container(
+        padding: const EdgeInsets.all(12),
+
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.18),
+          borderRadius: BorderRadius.circular(16),
+        ),
+
+        child: FaIcon(icon, color: Colors.white, size: 18),
+      ),
+    );
+  }
+
+  // ================= MODERN GRID CARD =================
+
+  Widget _modernStatCard({required String value, required String title, required IconData icon}) {
+    return Container(
+      padding: const EdgeInsets.all(22),
+
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(30),
+
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
-      body: Stack(
+
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+
         children: [
-          // Cyber ambient neon glow background
-          Positioned(
-            top: 40,
-            left: -80,
-            child: Container(
-              width: 250,
-              height: 250,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withOpacity(0.08),
-                    blurRadius: 120,
-                    spreadRadius: 20,
-                  ),
-                ],
-              ),
+          Container(
+            padding: const EdgeInsets.all(14),
+
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xFF7F00FF), Color(0xFFE100FF)]),
+
+              borderRadius: BorderRadius.circular(18),
+            ),
+
+            child: FaIcon(icon, color: Colors.white, size: 18),
+          ),
+
+          const SizedBox(height: 22),
+
+          Text(
+            value,
+            style: GoogleFonts.poppins(
+              fontSize: 30,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF111827),
             ),
           ),
 
-          SafeArea(
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-              child: Column(
-                children: [
-                  const SizedBox(height: AppSpacing.xl),
+          const SizedBox(height: 6),
 
-                  // Glowing avatar frame
-                  Center(
-                    child: Stack(
-                      children: [
-                        Container(
-                          width: 130,
-                          height: 130,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: const LinearGradient(
-                              colors: AppColors.neonGlowGradient,
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.primary.withOpacity(0.25),
-                                blurRadius: 25,
-                                spreadRadius: 2,
-                              ),
-                            ],
-                          ),
-                          child: const Center(
-                            child: CircleAvatar(
-                              radius: 61,
-                              backgroundColor: AppColors.background,
-                              child: Icon(
-                                Icons.sports_motorsports_outlined,
-                                size: 55,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 4,
-                          child: Container(
-                            padding: const EdgeInsets.all(6),
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: AppColors.background,
-                                width: 2.5,
-                              ),
-                            ),
-                            child: const Icon(
-                              Icons.verified_user_rounded,
-                              color: Colors.black,
-                              size: 16,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-
-                  Text(
-                    _nameController.text.toUpperCase(),
-                    style: GoogleFonts.poppins(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.0,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    'VERIFIED TOTO ATHLETE',
-                    style: GoogleFonts.poppins(
-                      color: AppColors.primary,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 2,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xxl),
-
-                  // Form fields inside premium glass container
-                  GlassContainer(
-                    padding: const EdgeInsets.all(AppSpacing.xl),
-                    margin: EdgeInsets.zero,
-                    borderRadius: 26,
-                    blurValue: 15,
-                    borderColor: Colors.white.withOpacity(0.06),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          'ATHLETE BIO DATA',
-                          style: GoogleFonts.poppins(
-                            color: AppColors.textTertiary,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.5,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: AppSpacing.xl),
-
-                        // Full Name Input / Text
-                        if (_isEditing) ...[
-                          CustomTextField(
-                            controller: _nameController,
-                            label: 'Full Name',
-                            hint: 'Edit name',
-                            prefixIcon: Icons.person_outline_rounded,
-                          ),
-                        ] else ...[
-                          _buildProfileRow(
-                            'Full Name',
-                            _nameController.text,
-                            Icons.person_outline_rounded,
-                          ),
-                        ],
-                        const SizedBox(height: AppSpacing.lg),
-
-                        // Phone number Input / Text
-                        if (_isEditing) ...[
-                          CustomTextField(
-                            controller: _phoneController,
-                            label: 'Contact Number',
-                            hint: 'Edit mobile',
-                            prefixIcon: Icons.phone_android_outlined,
-                            keyboardType: TextInputType.phone,
-                          ),
-                        ] else ...[
-                          _buildProfileRow(
-                            'Phone Number',
-                            _phoneController.text,
-                            Icons.phone_android_outlined,
-                          ),
-                        ],
-                        const SizedBox(height: AppSpacing.lg),
-
-                        // Static / Read-only elements
-                        _buildProfileRow(
-                          'Status Grade',
-                          'Ranked Challenger 🎖️',
-                          Icons.military_tech_outlined,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: AppSpacing.xxl),
-
-                  // Terminate session / Logout button
-                  ModernButton(
-                    text: 'LOGOUT ATHLETE SESSION',
-                    onPressed: _logout,
-                    gradientColors: [
-                      AppColors.error,
-                      AppColors.error.withOpacity(0.8),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.xxxl),
-                ],
-              ),
+          Text(
+            title,
+            style: GoogleFonts.poppins(
+              color: Colors.black54,
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],
@@ -436,54 +573,101 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildProfileRow(String label, String value, IconData icon) {
+  // ================= PROFILE CARD =================
+
+  Widget _profileCard({required IconData icon, required String title, required Widget child}) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      width: double.infinity,
+      padding: const EdgeInsets.all(22),
+
       decoration: BoxDecoration(
-        color: AppColors.surface.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.04), width: 1),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(30),
+
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
+
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+
         children: [
           Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(15),
+
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.08),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: AppColors.primary.withOpacity(0.15),
-                width: 1,
-              ),
+              gradient: const LinearGradient(colors: [Color(0xFF7F00FF), Color(0xFFE100FF)]),
+
+              borderRadius: BorderRadius.circular(18),
             ),
-            child: Icon(icon, color: AppColors.primary, size: 20),
+
+            child: FaIcon(icon, color: Colors.white, size: 18),
           ),
-          const SizedBox(width: AppSpacing.lg),
+
+          const SizedBox(width: 18),
+
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+
               children: [
-                Text(
-                  label,
-                  style: GoogleFonts.poppins(
-                    color: AppColors.textTertiary,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  value,
-                  style: GoogleFonts.poppins(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                Text(title, style: GoogleFonts.poppins(color: Colors.black54, fontSize: 13)),
+
+                const SizedBox(height: 10),
+
+                child,
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  // ================= TEXT =================
+
+  Widget _text(String value) {
+    return Text(
+      value,
+      style: GoogleFonts.poppins(
+        fontSize: 17,
+        fontWeight: FontWeight.bold,
+        color: Color(0xFF111827),
+      ),
+    );
+  }
+
+  // ================= FIELD =================
+
+  Widget _field(TextEditingController controller, {TextInputType keyboard = TextInputType.text}) {
+    return TextField(
+      controller: controller,
+      keyboardType: keyboard,
+
+      style: GoogleFonts.poppins(color: Color(0xFF111827), fontWeight: FontWeight.w600),
+
+      decoration: InputDecoration(
+        filled: true,
+        fillColor: const Color(0xFFF5F2FF),
+
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+
+          borderSide: const BorderSide(color: Color(0xFFE9D5FF), width: 1.5),
+        ),
+
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+
+          borderSide: const BorderSide(color: Color(0xFF7F00FF), width: 2),
+        ),
+
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       ),
     );
   }

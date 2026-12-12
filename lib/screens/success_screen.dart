@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class SuccessPage extends StatefulWidget {
   final String sport;
@@ -8,6 +10,7 @@ class SuccessPage extends StatefulWidget {
   final String venue;
   final String date;
   final String time;
+  final String img;
 
   const SuccessPage({
     super.key,
@@ -18,6 +21,7 @@ class SuccessPage extends StatefulWidget {
     required this.venue,
     required this.date,
     required this.time,
+    required this.img,
   });
 
   @override
@@ -28,53 +32,38 @@ class _SuccessPageState extends State<SuccessPage> {
   final TextEditingController phoneController = TextEditingController();
 
   String selectedTeam = "";
+  String selectedDistrict = "Chennai";
 
-  // 🏏 Cricket Teams
+  final LinearGradient primaryGradient = const LinearGradient(
+    colors: [Color(0xFF7F00FF), Color(0xFFE100FF)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  // ================= TEAMS =================
+
   final List<String> cricketTeams = [
     "Erode Eagles",
     "Chennai Titans",
     "Coimbatore Kings",
     "Madurai Warriors",
-    "Salem Strikers",
   ];
 
-  // 🎾 Pickleball Teams
-  final List<String> pickleballTeams = [
-    "Smash Masters",
-    "Paddle Kings",
-    "Court Warriors",
-    "Spin Strikers",
-  ];
+  final List<String> pickleballTeams = ["Paddle Kings", "Court Warriors", "Spin Smashers"];
 
-  // 🪵 Carrom Teams
-  final List<String> carromTeams = [
-    "Pocket Masters",
-    "Queen Strikers",
-    "Board Kings",
-    "Carrom Champs",
-  ];
+  final List<String> carromTeams = ["Pocket Masters", "Queen Strikers", "Board Kings"];
 
-  // 🏸 Badminton Teams
-  final List<String> badmintonTeams = [
-    "Shuttle Stars",
-    "Smash Bros",
-    "Net Ninjas",
-    "Rapid Racquets",
-  ];
-  // 🌍 DISTRICTS
+  final List<String> badmintonTeams = ["Shuttle Stars", "Rapid Racquets", "Smash Bros"];
+
   final List<String> districts = ["Chennai", "Coimbatore", "Erode", "Madurai"];
 
-  String selectedDistrict = "Chennai";
-
-  // 📞 DISTRICT CODES
-  Map<String, String> districtCodes = {
+  final Map<String, String> districtCodes = {
     "Chennai": "044",
     "Coimbatore": "0422",
     "Erode": "0424",
     "Madurai": "0452",
   };
 
-  // 🔥 Dynamic Team List
   List<String> get teams {
     switch (widget.sport) {
       case "Cricket":
@@ -97,236 +86,220 @@ class _SuccessPageState extends State<SuccessPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF081221),
+      backgroundColor: const Color(0xFFF8F5FF),
 
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 120),
 
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
 
-              // 🏆 SPORT NAME
-              Center(
-                child: Text(
-                  widget.sport,
+              children: [
+                // ================= HERO =================
+                Stack(
+                  children: [
+                    Container(
+                      height: 340,
+                      width: double.infinity,
 
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 35),
-
-              // 📄 DETAILS CARD
-              _infoCard("📅 Date", widget.date),
-              _infoCard("⏰ Time", widget.time),
-              _infoCard("📍 Venue", widget.venue),
-              _infoCard("💰 Amount", widget.amount),
-
-              const SizedBox(height: 30),
-
-              // 👥 TEAM TITLE
-              const Text(
-                "Select Team",
-
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              // 🔥 MODERN DROPDOWN
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 4,
-                ),
-
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Colors.white.withOpacity(0.08),
-                      Colors.white.withOpacity(0.03),
-                    ],
-                  ),
-
-                  borderRadius: BorderRadius.circular(18),
-
-                  border: Border.all(color: Colors.blueAccent.withOpacity(0.4)),
-
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.blue.withOpacity(0.15),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    // dropdownColor: const Color(0xFF102038),
-                    borderRadius: BorderRadius.circular(18),
-
-                    isExpanded: true,
-                    value: selectedTeam.isEmpty ? null : selectedTeam,
-
-                    hint: const Row(
-                      children: [
-                        Icon(Icons.groups, color: Colors.blueAccent),
-
-                        SizedBox(width: 10),
-
-                        Text(
-                          "Choose Team",
-
-                          // style: TextStyle(color: Colors.white54, fontSize: 16),
-                        ),
-                      ],
-                    ),
-
-                    icon: const Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      color: Colors.blueAccent,
-                      size: 28,
-                    ),
-
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-
-                    items: teams.map((team) {
-                      return DropdownMenuItem(
-                        value: team,
-
-                        child: Row(
-                          children: [
-                            const Icon(
-                              Icons.sports,
-                              color: Colors.blueAccent,
-                              size: 20,
-                            ),
-
-                            const SizedBox(width: 10),
-
-                            Text(team),
-                          ],
-                        ),
-                      );
-                    }).toList(),
-
-                    onChanged: (value) {
-                      setState(() {
-                        selectedTeam = value!;
-                      });
-                    },
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 30),
-              const Text(
-                "Select District",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.05),
-                  borderRadius: BorderRadius.circular(18),
-                ),
-
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: selectedDistrict,
-                    dropdownColor: const Color(0xFF102038),
-                    isExpanded: true,
-
-                    style: const TextStyle(color: Colors.white, fontSize: 16),
-
-                    items: districts.map((district) {
-                      return DropdownMenuItem(
-                        value: district,
-                        child: Text(district),
-                      );
-                    }).toList(),
-
-                    onChanged: (value) {
-                      setState(() {
-                        selectedDistrict = value!;
-                      });
-                    },
-                  ),
-                ),
-              ),
-              // 📱 PHONE NUMBER
-              const Text(
-                "Mobile Number",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              Row(
-                children: [
-                  // 🔥 CODE DROPDOWN
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.05),
-                      borderRadius: BorderRadius.circular(18),
-
-                      border: Border.all(
-                        color: Colors.blueAccent.withOpacity(0.3),
+                      decoration: BoxDecoration(
+                        image: DecorationImage(image: NetworkImage(widget.img), fit: BoxFit.cover),
                       ),
                     ),
 
+                    Container(
+                      height: 340,
+
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+
+                          colors: [Colors.black.withOpacity(0.15), Colors.black.withOpacity(0.85)],
+                        ),
+                      ),
+                    ),
+
+                    Positioned(
+                      top: 55,
+                      left: 18,
+                      right: 18,
+
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+                        children: [
+                          _topButton(FontAwesomeIcons.arrowLeft, () => Navigator.pop(context)),
+
+                          _topButton(FontAwesomeIcons.trophy, () {}),
+                        ],
+                      ),
+                    ),
+
+                    Positioned(
+                      bottom: 28,
+                      left: 20,
+                      right: 20,
+
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+
+                            decoration: BoxDecoration(
+                              gradient: primaryGradient,
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+
+                            child: Text(
+                              widget.sport,
+                              style: GoogleFonts.poppins(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 18),
+
+                          Text(
+                            "Complete Your\nRegistration",
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 30,
+                              height: 1.2,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+
+                          const SizedBox(height: 14),
+
+                          Row(
+                            children: [
+                              const FaIcon(
+                                FontAwesomeIcons.locationDot,
+                                color: Colors.white70,
+                                size: 15,
+                              ),
+
+                              const SizedBox(width: 8),
+
+                              Expanded(
+                                child: Text(
+                                  widget.venue,
+                                  style: GoogleFonts.poppins(color: Colors.white70, fontSize: 14),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 24),
+
+                // ================= TOURNAMENT DETAILS =================
+                _sectionTitle("Tournament Details"),
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+
+                  child: Column(
+                    children: [
+                      _modernDetailTile(FontAwesomeIcons.calendarDays, "Date", widget.date),
+
+                      const SizedBox(height: 14),
+
+                      _modernDetailTile(FontAwesomeIcons.clock, "Time", widget.time),
+
+                      const SizedBox(height: 14),
+
+                      _modernDetailTile(FontAwesomeIcons.locationDot, "Venue", widget.venue),
+
+                      const SizedBox(height: 14),
+
+                      _modernDetailTile(
+                        FontAwesomeIcons.indianRupeeSign,
+                        "Entry Fee",
+                        widget.amount,
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 30),
+
+                // ================= TEAM =================
+                _sectionTitle("Select Team"),
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+
+                  child: _glassCard(
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        value: selectedTeam.isEmpty ? null : selectedTeam,
+
+                        isExpanded: true,
+
+                        dropdownColor: Colors.white,
+
+                        hint: Text(
+                          "Choose Team",
+                          style: GoogleFonts.poppins(color: Colors.black45),
+                        ),
+
+                        icon: const FaIcon(
+                          FontAwesomeIcons.angleDown,
+                          size: 14,
+                          color: Color(0xFF7F00FF),
+                        ),
+
+                        items: teams.map((team) {
+                          return DropdownMenuItem(value: team, child: Text(team));
+                        }).toList(),
+
+                        onChanged: (value) {
+                          setState(() {
+                            selectedTeam = value!;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+
+                // ================= DISTRICT =================
+                _sectionTitle("Select District"),
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+
+                  child: _glassCard(
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                         value: selectedDistrict,
 
-                        dropdownColor: const Color(0xFF102038),
+                        isExpanded: true,
 
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        dropdownColor: Colors.white,
 
-                        icon: const Icon(
-                          Icons.keyboard_arrow_down,
-                          color: Colors.blueAccent,
+                        icon: const FaIcon(
+                          FontAwesomeIcons.angleDown,
+                          size: 14,
+                          color: Color(0xFF7F00FF),
                         ),
 
                         items: districts.map((district) {
-                          return DropdownMenuItem(
-                            value: district,
-
-                            child: Text(districtCodes[district]!),
-                          );
+                          return DropdownMenuItem(value: district, child: Text(district));
                         }).toList(),
 
                         onChanged: (value) {
@@ -337,196 +310,377 @@ class _SuccessPageState extends State<SuccessPage> {
                       ),
                     ),
                   ),
+                ),
 
-                  const SizedBox(width: 12),
+                const SizedBox(height: 24),
 
-                  // 📱 PHONE FIELD
-                  Expanded(
-                    child: TextField(
-                      controller: phoneController,
-                      keyboardType: TextInputType.phone,
+                // ================= MOBILE =================
+                _sectionTitle("Mobile Number"),
 
-                      style: const TextStyle(color: Colors.white, fontSize: 16),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
 
-                      decoration: InputDecoration(
-                        hintText: "Enter Mobile Number",
+                  child: Row(
+                    children: [
+                      Container(
+                        height: 60,
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
 
-                        hintStyle: const TextStyle(color: Colors.white38),
+                        decoration: BoxDecoration(
+                          gradient: primaryGradient,
+                          borderRadius: BorderRadius.circular(18),
 
-                        prefixIcon: const Icon(
-                          Icons.phone,
-                          color: Colors.blueAccent,
+                          boxShadow: [
+                            BoxShadow(color: Colors.purple.withOpacity(0.2), blurRadius: 10),
+                          ],
                         ),
 
-                        filled: true,
-                        fillColor: Colors.white.withOpacity(0.05),
-
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide.none,
+                        child: Center(
+                          child: Text(
+                            districtCodes[selectedDistrict]!,
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 40),
 
-              // 🔥 REGISTER BUTTON
-              SizedBox(
-                width: double.infinity,
-                height: 60,
+                      const SizedBox(width: 12),
 
-                child: ElevatedButton(
-                  onPressed: () {
-                    // ❌ TEAM EMPTY
-                    if (selectedTeam.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          backgroundColor: Colors.red,
-                          content: Text("Please Select Team"),
-                        ),
-                      );
+                      Expanded(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(18),
 
-                      return;
-                    }
-
-                    // ❌ PHONE EMPTY
-                    if (phoneController.text.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          backgroundColor: Colors.red,
-                          content: Text("Please Enter Mobile Number"),
-                        ),
-                      );
-
-                      return;
-                    }
-
-                    // ✅ SUCCESS POPUP
-                    showDialog(
-                      context: context,
-
-                      builder: (_) {
-                        return AlertDialog(
-                          backgroundColor: const Color(0xFF102038),
-
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-
-                          title: const Row(
-                            children: [
-                              Icon(Icons.check_circle, color: Colors.green),
-
-                              SizedBox(width: 10),
-
-                              Text(
-                                "Success",
-
-                                style: TextStyle(color: Colors.white),
-                              ),
+                            boxShadow: [
+                              BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10),
                             ],
                           ),
 
-                          content: Text(
-                            "$selectedTeam Registered Successfully",
+                          child: TextField(
+                            controller: phoneController,
+                            keyboardType: TextInputType.phone,
 
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 15,
+                            decoration: InputDecoration(
+                              hintText: "Enter Mobile Number",
+
+                              hintStyle: GoogleFonts.poppins(color: Colors.black45),
+
+                              prefixIcon: Container(
+                                margin: const EdgeInsets.all(10),
+
+                                decoration: BoxDecoration(
+                                  gradient: primaryGradient,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+
+                                child: const Icon(Icons.phone, color: Colors.white, size: 20),
+                              ),
+
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(18),
+                                borderSide: BorderSide.none,
+                              ),
+
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(18),
+                                borderSide: BorderSide.none,
+                              ),
+
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(18),
+
+                                borderSide: const BorderSide(color: Color(0xFF7F00FF), width: 1.5),
+                              ),
+
+                              filled: true,
+                              fillColor: Colors.white,
                             ),
                           ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
 
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                Navigator.popUntil(
-                                  context,
-                                  (route) => route.isFirst,
-                                );
-                              },
+                const SizedBox(height: 140),
+              ],
+            ),
+          ),
 
-                              child: const Text(
-                                "OK",
+          // ================= REGISTER BUTTON =================
+          Positioned(
+            left: 20,
+            right: 20,
+            bottom: 20,
 
-                                style: TextStyle(
-                                  color: Colors.blueAccent,
-                                  fontSize: 16,
+            child: Container(
+              height: 60,
+
+              decoration: BoxDecoration(
+                gradient: primaryGradient,
+                borderRadius: BorderRadius.circular(20),
+
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.purple.withOpacity(0.3),
+                    blurRadius: 18,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+
+              child: ElevatedButton(
+                onPressed: () {
+                  if (selectedTeam.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text("Please Select Team"),
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+
+                    return;
+                  }
+
+                  if (phoneController.text.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text("Enter Mobile Number"),
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+
+                    return;
+                  }
+
+                  showDialog(
+                    context: context,
+
+                    builder: (_) {
+                      return Dialog(
+                        backgroundColor: Colors.transparent,
+
+                        child: Container(
+                          padding: const EdgeInsets.all(24),
+
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF7F00FF), Color(0xFFE100FF)],
+                            ),
+
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+
+                            children: [
+                              Container(
+                                height: 90,
+                                width: 90,
+
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.15),
+                                  shape: BoxShape.circle,
+                                ),
+
+                                child: const Icon(
+                                  Icons.check_circle,
+                                  color: Colors.white,
+                                  size: 60,
                                 ),
                               ),
-                            ),
-                          ],
-                        );
-                      },
-                    );
-                  },
 
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent,
+                              const SizedBox(height: 24),
 
-                    elevation: 10,
+                              Text(
+                                "Registration Successful",
+                                textAlign: TextAlign.center,
 
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
+                                style: GoogleFonts.poppins(
+                                  color: Colors.white,
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
 
-                  child: const Text(
-                    "Register Now",
+                              const SizedBox(height: 12),
 
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                              Text(
+                                "$selectedTeam joined successfully for ${widget.sport}",
+                                textAlign: TextAlign.center,
+
+                                style: GoogleFonts.poppins(color: Colors.white70, height: 1.5),
+                              ),
+
+                              const SizedBox(height: 28),
+
+                              SizedBox(
+                                width: double.infinity,
+                                height: 54,
+
+                                child: ElevatedButton(
+                                  onPressed: () {
+                                    Navigator.popUntil(context, (route) => route.isFirst);
+                                  },
+
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.white,
+
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(18),
+                                    ),
+                                  ),
+
+                                  child: Text(
+                                    "Done",
+                                    style: GoogleFonts.poppins(
+                                      color: Color(0xFF7F00FF),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
+
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                ),
+
+                child: Text(
+                  "Register Now",
+                  style: GoogleFonts.poppins(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-            ],
+            ),
           ),
+        ],
+      ),
+    );
+  }
+
+  // ================= TOP BUTTON =================
+
+  Widget _topButton(IconData icon, VoidCallback onTap) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.15),
+        borderRadius: BorderRadius.circular(16),
+      ),
+
+      child: IconButton(
+        onPressed: onTap,
+
+        icon: FaIcon(icon, color: Colors.white, size: 18),
+      ),
+    );
+  }
+
+  // ================= TITLE =================
+
+  Widget _sectionTitle(String title) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+
+      child: Text(
+        title,
+        style: GoogleFonts.poppins(
+          fontSize: 22,
+          fontWeight: FontWeight.bold,
+          color: Colors.black87,
         ),
       ),
     );
   }
 
-  // 🔹 INFO CARD
-  Widget _infoCard(String title, String value) {
+  // ================= GLASS CARD =================
+
+  Widget _glassCard({required Widget child}) {
     return Container(
       width: double.infinity,
 
-      margin: const EdgeInsets.only(bottom: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 18),
 
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10)],
+      ),
+
+      child: child,
+    );
+  }
+
+  // ================= DETAIL TILE =================
+
+  Widget _modernDetailTile(IconData icon, String title, String value) {
+    return Container(
       padding: const EdgeInsets.all(18),
 
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
 
-        borderRadius: BorderRadius.circular(20),
-
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 12,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
 
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
         children: [
-          Text(
-            title,
+          Container(
+            padding: const EdgeInsets.all(14),
 
-            style: const TextStyle(color: Colors.white70, fontSize: 15),
+            decoration: BoxDecoration(
+              gradient: primaryGradient,
+              borderRadius: BorderRadius.circular(18),
+            ),
+
+            child: FaIcon(icon, color: Colors.white, size: 18),
           ),
 
-          Flexible(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
+          const SizedBox(width: 16),
 
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 15,
-              ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+
+              children: [
+                Text(title, style: GoogleFonts.poppins(color: Colors.black54, fontSize: 13)),
+
+                const SizedBox(height: 6),
+
+                Text(
+                  value,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                    color: Colors.black87,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

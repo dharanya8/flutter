@@ -13,7 +13,7 @@ class ToToSportsApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'ToTo Sports',
-      theme: AppTheme.darkTheme(),
+      theme: AppTheme.lightTheme(),
       debugShowCheckedModeBanner: false,
       home: const SplashScreen(),
     );
